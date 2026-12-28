@@ -1,0 +1,38 @@
+HOW TO PORT A PACKAGE TO DRAN LINUX
+
+First, put it on a well known folder.
+cd ~
+mkdir -p ~/yourpackage
+cd ~/yourpackage
+
+
+
+Then, create both pkg and unpack.sh
+mkdir ~/yourpackage/pkg
+touch ~/yourpackage/unpack.sh
+
+
+
+Put the package contents inside pkg
+# Note: the folder layout inside pkg/ should mirror where files go on /
+# Example: pkg/usr/local/bin/yourexecutable pkg/usr/lib/yourlibraries pkg/etc/file
+
+unpack.sh should look like either this:
+cp -rf pkg/* /
+
+
+
+OR make it copy individual folders from where files live
+cp -rf pkg/var/* /var
+cp -rf pkg/etc/* /etc
+cp -rf pkg/usr/lib/* /usr/lib
+
+After all of those are done, zip the file.
+zip -r ~/yourpackage /somewhere
+
+# Note, testing the package is optional
+Test it
+cp ~/yourpackage.zip ~/DranLinux/rootfs/yourpackage.zip
+sudo chroot ~/DranLinux/rootfs
+ryoba file-install /yourpackage.zip
+If it unpacks successfully, then your package is ready to go!
