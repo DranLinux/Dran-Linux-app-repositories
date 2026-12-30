@@ -7,10 +7,11 @@ cd ~/yourpackage
 
 
 
-Then, create both pkg and unpack.sh
+Then, create pkg, resolve-dependencies and unpack.sh
+# NOTE: resolve-dependencies is optional if your package doesn't depend on any other packages
 mkdir ~/yourpackage/pkg
 touch ~/yourpackage/unpack.sh
-
+touch ~/yourpackage/resolve-dependencies
 
 
 Put the package contents inside pkg
@@ -19,14 +20,21 @@ Put the package contents inside pkg
 
 unpack.sh should look like either this:
 cp -rf pkg/* /
-echo "yourpackage=whereitinstalledstuff" >> /var/ryoba/installed/list
+echo "yourpackage=/where/it/installed/stuff" >> /var/ryoba/installed.list
 
 
 OR make it copy individual folders from where files live
 cp -rf pkg/var/* /var
 cp -rf pkg/etc/* /etc
 cp -rf pkg/usr/lib/* /usr/lib
-echo "yourpackage=whereitinstalledstuff" >> /var/ryoba/installed/list
+echo "yourpackage=/where/it/installed/stuff" >> /var/ryoba/installed/list
+
+And then make it executable
+chmod +x ~/yourpackage/unpack.sh
+
+Then, put the name of the dependencies inside of resolve-dependencies
+Example: if your package is "firefox", it will have inside:
+xorg xinit
 
 After all of those are done, zip the file.
 zip -r ~/yourpackage /somewhere
